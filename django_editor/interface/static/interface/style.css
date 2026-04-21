@@ -1,0 +1,114 @@
+:root {
+  --bg: #0b1020;
+  --panel: rgba(20, 28, 48, 0.85);
+  --line: rgba(255, 255, 255, 0.13);
+  --text: #ecf1ff;
+  --subtle: #a7b3d8;
+  --accent: #7a8cff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Inter", sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top right, #1d2a5c, var(--bg) 55%);
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+}
+
+.app-shell {
+  width: min(1000px, 100%);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+  padding: 2rem;
+}
+
+.hero h1 {
+  margin: .5rem 0;
+  font-size: clamp(1.6rem, 2.7vw, 2.6rem);
+}
+
+.badge {
+  display: inline-block;
+  margin: 0;
+  padding: .25rem .7rem;
+  border-radius: 999px;
+  background: rgba(122, 140, 255, 0.2);
+  color: #c8d1ff;
+  font-weight: 600;
+  font-size: .78rem;
+}
+
+.subtitle {
+  margin-top: .3rem;
+  color: var(--subtle);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem;
+  margin: 1.4rem 0;
+}
+
+.tool-btn {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  border-radius: 12px;
+  padding: .7rem 1rem;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .2rem;
+  cursor: pointer;
+}
+
+.tool-btn small {
+  color: var(--subtle);
+}
+
+.editor-card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1rem;
+  background: rgba(6, 10, 22, 0.35);
+}
+
+.editor-label {
+  font-size: .9rem;
+  color: var(--subtle);
+}
+
+textarea {
+  width: 100%;
+  min-height: 360px;
+  margin-top: .6rem;
+  resize: vertical;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(11, 16, 32, 0.85);
+  color: var(--text);
+  font: inherit;
+  padding: 1rem;
+  line-height: 1.5;
+}
+
+textarea:focus {
+  outline: 2px solid rgba(122, 140, 255, 0.65);
+}
+
+.status-line {
+  margin-top: .8rem;
+  display: flex;
+  justify-content: space-between;
+  color: var(--subtle);
+  font-size: .85rem;
+}

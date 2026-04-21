@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Éditeur de texte élégant</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'interface/style.css' %}">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="hero">
+            <p class="badge">Django UI</p>
+            <h1>Votre éditeur, moderne et agréable</h1>
+            <p class="subtitle">Une interface claire pour écrire, corriger et sauvegarder vos textes rapidement.</p>
+        </header>
+
+        <section class="toolbar" aria-label="barre d'outils">
+            {% for tool in tools %}
+            <button type="button" class="tool-btn">
+                <span>{{ tool.label }}</span>
+                <small>{{ tool.shortcut }}</small>
+            </button>
+            {% endfor %}
+        </section>
+
+        <section class="editor-card">
+            <label for="editor" class="editor-label">Document en cours</label>
+            <textarea id="editor" placeholder="Commencez à écrire ici..."></textarea>
+            <footer class="status-line">
+                <span>Auto-sauvegarde activée</span>
+                <span>Français</span>
+            </footer>
+        </section>
+    </main>
+</body>
+</html>
